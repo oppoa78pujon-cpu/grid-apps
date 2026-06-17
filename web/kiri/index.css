@@ -2545,3 +2545,113 @@ details[open] summary::after {
 .em20 {
     max-width: 20em;
 }
+
+@media screen and (max-width: 768px) {
+    /* Memperbesar target sentuh jari agar lebih mudah ditekan di layar HP */
+    button, .button, input[type="checkbox"], select, .label {
+        min-height: 48px !important;
+        min-width: 48px !important;
+        font-size: 16px !important;
+    }
+
+    /* Melipat menu panel kiri (parameter slicer) & kanan ke bagian bawah layar */
+    #panel-left, #panel-right {
+        position: absolute !important;
+        width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        background-color: rgba(30, 30, 30, 0.95) !important;
+        overflow-y: auto !important;
+        z-index: 1000 !important;
+        display: block !important;
+        border-top: 1px solid #444;
+    }
+
+    #panel-left {
+        bottom: 0 !important;
+        height: 30vh !important;
+    }
+
+    #panel-right {
+        bottom: 30vh !important;
+        height: 25vh !important;
+        border-bottom: 1px solid #444;
+    }
+
+    /* Mengatur tata letak menu setting agar bisa di-scroll ke bawah (tidak menumpuk) */
+    .settings, #panel-slide {
+        width: 100% !important;
+        padding-bottom: 20px !important;
+    }
+
+    /* Memberikan ruang 60% layar bagian atas murni untuk visualisasi CNC/Mesh 3D */
+    #mid-mid, #container {
+        height: 60vh !important;
+        width: 100% !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+    }
+
+    /* Menyembunyikan elemen popup donasi dan help agar tidak menutupi layar HP */
+    #app-help, #mod-don8, #gdpr {
+        display: none !important;
+    }
+}
+
+#mobile-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--blue-1);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    z-index: 2000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+    #mobile-toggle {
+        display: flex !important;
+    }
+}
+
+.mobile-settings-hide #panel-left,
+.mobile-settings-hide #panel-right {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+    /* Optimize menubar for touch */
+    .top-menu > span {
+        padding: 10px 15px !important;
+    }
+
+    .top-menu label {
+        font-size: 16px !important;
+    }
+
+    /* Modal adjustments for touch */
+    .mdialog {
+        padding: 15px !important;
+    }
+
+    #mod-setup {
+        min-width: 95% !important;
+        max-width: 95% !important;
+        width: 95% !important;
+    }
+
+    /* Increase slider handle size */
+    #slider-hold .handle {
+        width: 30px !important;
+    }
+}
