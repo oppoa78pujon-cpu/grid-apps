@@ -77,6 +77,7 @@ const rec = {
     define: { 'process.env.NODE_ENV': `"${mode}"` },
     external: [
         'module',
+        'node:module',
         './constants',
         './voronoi_structures',
         './voronoi_ctypes',
@@ -94,6 +95,17 @@ const rec = {
     logOverride,
     minify: isProd,      // false for dev, true for prod
     platform: 'browser',
+    plugins: [
+        {
+            name: 'ignore-node-module',
+            setup(build) {
+                build.onResolve({ filter: /^node:module$/ }, args => ({
+                    path: args.path,
+                    external: true
+                }));
+            },
+        },
+    ],
     sourcemap: false,
     target: 'es2022',
 };

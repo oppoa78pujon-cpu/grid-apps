@@ -416,6 +416,7 @@ export function init_input() {
     // add mobile class to body if needed
     if (space.info.mob) {
         DOC.body.classList.add('mobile');
+        DOC.body.classList.add('mobile-settings-hide');
     }
 
     ui.load.onchange = (event) => {
@@ -491,6 +492,10 @@ export function init_input() {
     if (!DOC.body.requestFullscreen) {
         $('app-xpnd').style.display = 'none';
     }
+
+    $('mobile-toggle').onclick = () => {
+        DOC.body.classList.toggle('mobile-settings-hide');
+    };
 
     uc.onBlur([
         ui.toolName,

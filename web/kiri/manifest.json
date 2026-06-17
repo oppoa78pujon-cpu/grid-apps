@@ -7,8 +7,13 @@
     "display": "standalone",
     "theme_color": "#7e99b7",
     "background_color": "#ffffff",
-    "orientation": "landscape-primary",
+    "orientation": "any",
     "icons": [
-        { "src": "/icon/kirimoto.png", "type": "image/png", "sizes": "512x512" }
+        { "src": "/icon/kirimoto.png", "type": "image/png", "sizes": "512x512" },
+        { "src": "logo-cube-512.png", "type": "image/png", "sizes": "512x512" },
+        { "src": "logo-cube-256.png", "type": "image/png", "sizes": "256x256" },
+        { "src": "logo-cube-144.png", "type": "image/png", "sizes": "144x144" },
+        { "src": "logo-cube-128.png", "type": "image/png", "sizes": "128x128" },
+        { "src": "logo-cube-64.png", "type": "image/png", "sizes": "64x64" }
     ]
 }
